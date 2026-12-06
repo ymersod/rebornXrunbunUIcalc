@@ -28,6 +28,8 @@ export class Move implements State.Move {
   recoil?: [number, number];
   hasCrashDamage: boolean;
   mindBlownRecoil: boolean;
+  fieldRecoil?: [number, number];
+  fieldCategoryResolved?: boolean;
   struggleRecoil: boolean;
   isCrit: boolean;
   drain?: [number, number];
@@ -169,7 +171,7 @@ export class Move implements State.Move {
   }
 
   clone() {
-    return new Move(this.gen, this.originalName, {
+    const copy = new Move(this.gen, this.originalName, {
       ability: this.ability,
       item: this.item,
       species: this.species,
@@ -181,6 +183,9 @@ export class Move implements State.Move {
       timesUsedWithMetronome: this.timesUsedWithMetronome,
       overrides: this.overrides,
     });
+    copy.fieldRecoil = this.fieldRecoil;
+    copy.fieldCategoryResolved = this.fieldCategoryResolved;
+    return copy;
   }
 }
 

@@ -1,0 +1,3 @@
+# Rainbow Field
+Reference: https://rejuvenation.wiki.gg/wiki/Rainbow_Field (v14, checked 2026-12-01).
+Implements named move bonuses, 140 Sonic Boom, unconditional Weather Ball doubling, Dragon Terrain Pulse/Mimicry, Aurora Beam Nature Power, Prism Armor, Pastel Veil, Marvel Scale, sleep recovery and Bad Dreams suppression. Rainbow overlay retains its weaker Normal special bonus. Choose the random secondary type using the Rainbow type selector; this affects effectiveness only. Select the resulting weather/field manually after transitions. Entry boosts and later Cloud Nine/Soul Heart boosts use existing stat controls. Wish/seed recovery, status chances and turn duration are not simulated.

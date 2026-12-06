@@ -49,6 +49,8 @@ var EV_ITEMS = [
     'Power Weight',
 ];
 function isGrounded(pokemon, field) {
+    if (field.hasTerrain('Deep Earth') && pokemon.hasAbility('Contrary', 'Gravity Control', 'Magnet Pull', 'Oblivious', 'Unaware') && !pokemon.hasItem('Iron Ball'))
+        return false;
     return (field.isGravity || pokemon.hasItem('Iron Ball') ||
         (!pokemon.hasType('Flying') &&
             !pokemon.hasAbility('Levitate') &&
@@ -133,43 +135,41 @@ function getFinalSpeed(gen, pokemon, field, side) {
     var terrain = field.terrain;
     var speed = getModifiedStat(pokemon.rawStats.spe, pokemon.boosts.spe, gen);
     var speedMods = [];
+    if (field.hasTerrain('Psychic') && pokemon.hasAbility('Telepathy'))
+        speedMods.push(8192);
     if (side.isTailwind)
         speedMods.push(8192);
     if ((pokemon.hasAbility('Unburden') && pokemon.abilityOn) ||
         (pokemon.hasAbility('Chlorophyll') && (weather.includes('Sun') || field.hasTerrain('Flower Garden 4', 'Flower Garden 5'))) ||
         (pokemon.hasAbility('Sand Rush') && (weather === 'Sand' || field.hasTerrain('Desert', 'Ashen Beach'))) ||
-        (pokemon.hasAbility('Swift Swim') && (weather.includes('Rain') || field.hasTerrain('Water', 'Underwater', 'Murkwater'))) ||
-        (pokemon.hasAbility('Slush Rush') && (weather === 'Hail' || field.hasTerrain('Icy', 'Snowy Mt'))) ||
-        (pokemon.hasAbility('Surge Surfer') && field.hasTerrain('Electric', 'Short-Circuit 0.5', 'Short-Circuit 0.8', 'Short-Circuit 1.2', 'Short-Circuit 1.5', 'Short-Circuit 2', 'Murkwater', 'Water', 'Underwater'))) {
+        (pokemon.hasAbility('Swift Swim') && (weather.includes('Rain') || (field.hasTerrain('Underwater', 'Murkwater') || field.hasTerrain('Water') && isGrounded(pokemon, field)))) ||
+        (pokemon.hasAbility('Slush Rush') && (['Hail', 'Snow'].includes(weather) || field.hasTerrain('Icy', 'Snowy Mt', 'Frozen Dimensional'))) ||
+        (pokemon.hasAbility('Surge Surfer') && (field.overlay === 'Electric' || field.hasTerrain('Electric', 'Short-Circuit 0.5', 'Short-Circuit 0.8', 'Short-Circuit 1.2', 'Short-Circuit 1.5', 'Short-Circuit 2', 'Murkwater', 'Water')))) {
         speedMods.push(8192);
     }
-    if ((pokemon.hasAbility('Unburden') && pokemon.abilityOn) ||
-        (pokemon.hasAbility('Chlorophyll') && weather.includes('Sun')) ||
-        (pokemon.hasAbility('Sand Rush') && weather === 'Sand') ||
-        (pokemon.hasAbility('Swift Swim') && weather.includes('Rain')) ||
-        (pokemon.hasAbility('Slush Rush') && ['Hail', 'Snow'].includes(weather)) ||
-        (pokemon.hasAbility('Surge Surfer') && terrain === 'Electric')) {
-        speedMods.push(8192);
-    }
-    else if (pokemon.hasAbility('Quick Feet') && pokemon.status) {
+    else if (pokemon.hasAbility('Quick Feet') && (pokemon.status || field.hasTerrain('Electric'))) {
         speedMods.push(6144);
     }
-    else if (pokemon.hasAbility('Slow Start') && pokemon.abilityOn) {
+    else if (pokemon.hasAbility('Slow Start') && pokemon.abilityOn && !field.hasTerrain('Deep Earth')) {
         speedMods.push(2048);
     }
     else if (getMostProficientStat(pokemon, gen) === 'spe' &&
         ((pokemon.hasAbility('Protosynthesis') &&
             (weather.includes('Sun') || pokemon.hasItem('Booster Energy'))) ||
             (pokemon.hasAbility('Quark Drive') &&
-                (terrain === 'Electric' || pokemon.hasItem('Booster Energy'))))) {
+                ((terrain === 'Electric' || terrain === 'Glitch') || field.overlay === 'Electric' || pokemon.hasItem('Booster Energy'))))) {
         speedMods.push(6144);
     }
+    if (field.hasTerrain('Deep Earth') && pokemon.hasItem('Float Stone'))
+        speed = Math.floor(speed * 1.2);
     if (field.hasTerrain('Water', 'Murkwater') && isGrounded(pokemon, field) && !(pokemon.hasAbility('Surge Surfer', 'Swift Swim') || pokemon.hasType('Water')) || (field.hasTerrain('New World') && isGrounded(pokemon, field))) {
         speedMods.push(3072);
     }
-    if (field.hasTerrain('Underwater') && !(pokemon.hasAbility('Swift Swim') || pokemon.hasType('Water'))) {
+    if (field.hasTerrain('Underwater') && !(pokemon.hasAbility('Eelevate', 'Surge Surfer', 'Swift Swim') || pokemon.hasType('Water'))) {
         speedMods.push(2048);
     }
+    if (field.hasTerrain('Electric') && pokemon.hasAbility('Steadfast'))
+        speedMods.push(6144);
     if (pokemon.hasItem('Choice Scarf')) {
         speedMods.push(6144);
     }
@@ -267,18 +267,23 @@ function checkIntimidate(gen, source, target) {
     }
 }
 exports.checkIntimidate = checkIntimidate;
-function checkDownload(source, target, wonderRoomActive) {
+function checkDownload(source, target, wonderRoomActive, field) {
     var _a;
     if (source.hasAbility('Download')) {
+        if ((field === null || field === void 0 ? void 0 : field.hasTerrain('Glitch')) || ((field === null || field === void 0 ? void 0 : field.terrain) || '').startsWith('Short-Circuit')) {
+            source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+            source.boosts.spa = Math.min(6, source.boosts.spa + 1);
+            return;
+        }
         var def = target.stats.def;
         var spd = target.stats.spd;
         if (wonderRoomActive)
             _a = __read([spd, def], 2), def = _a[0], spd = _a[1];
         if (spd <= def) {
-            source.boosts.spa = Math.min(6, source.boosts.spa + 1);
+            source.boosts.spa = Math.min(6, source.boosts.spa + ((field === null || field === void 0 ? void 0 : field.hasTerrain('Factory', 'Back Alley', 'City')) ? 2 : 1));
         }
         else {
-            source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+            source.boosts.atk = Math.min(6, source.boosts.atk + ((field === null || field === void 0 ? void 0 : field.hasTerrain('Factory', 'Back Alley', 'City')) ? 2 : 1));
         }
     }
 }
@@ -304,6 +309,97 @@ function checkInfiltrator(pokemon, affectedSide) {
 }
 exports.checkInfiltrator = checkInfiltrator;
 function checkSeedBoost(pokemon, field) {
+    var e_3, _a, e_4, _b, e_5, _c, e_6, _d;
+    if (field.hasTerrain('Deux Finalis') && pokemon.hasItem('Magical Seed')) {
+        try {
+            for (var _e = __values(['def', 'spd', 'spe']), _f = _e.next(); !_f.done; _f = _e.next()) {
+                var stat = _f.value;
+                pokemon.boosts[stat] = Math.max(-6, Math.min(6, pokemon.boosts[stat] + (pokemon.hasAbility('Contrary') ? -1 : pokemon.hasAbility('Simple') ? 2 : 1)));
+            }
+        }
+        catch (e_3_1) { e_3 = { error: e_3_1 }; }
+        finally {
+            try {
+                if (_f && !_f.done && (_a = _e["return"])) _a.call(_e);
+            }
+            finally { if (e_3) throw e_3.error; }
+        }
+        return;
+    }
+    if (field.hasTerrain('Bewitched Woods') && pokemon.hasItem('Magical Seed')) {
+        pokemon.boosts.spd = Math.max(-6, Math.min(6, pokemon.boosts.spd + (pokemon.hasAbility('Contrary') ? -1 : pokemon.hasAbility('Simple') ? 2 : 1)));
+        return;
+    }
+    if (field.hasTerrain('Haunted') && pokemon.hasItem('Magical Seed')) {
+        try {
+            for (var _g = __values(['def', 'spd']), _h = _g.next(); !_h.done; _h = _g.next()) {
+                var stat = _h.value;
+                pokemon.boosts[stat] = Math.max(-6, Math.min(6, pokemon.boosts[stat] + (pokemon.hasAbility('Contrary') ? -1 : pokemon.hasAbility('Simple') ? 2 : 1)));
+            }
+        }
+        catch (e_4_1) { e_4 = { error: e_4_1 }; }
+        finally {
+            try {
+                if (_h && !_h.done && (_b = _g["return"])) _b.call(_g);
+            }
+            finally { if (e_4) throw e_4.error; }
+        }
+        if (!pokemon.status && !pokemon.hasType('Fire') && !pokemon.hasAbility('Water Veil', 'Water Bubble', 'Comatose'))
+            pokemon.status = 'brn';
+        return;
+    }
+    if (field.hasTerrain('Dimensional') && pokemon.hasItem('Magical Seed')) {
+        pokemon.boosts.def = Math.max(-6, Math.min(6, pokemon.boosts.def + (pokemon.hasAbility('Contrary') ? -1 : 1)));
+        return;
+    }
+    if (field.hasTerrain('Inverse') && pokemon.hasItem('Magical Seed'))
+        return;
+    if (field.hasTerrain('Concert Venue') && pokemon.hasItem('Synthetic Seed')) {
+        pokemon.boosts.spa = Math.max(-6, Math.min(6, pokemon.boosts.spa + (pokemon.hasAbility('Contrary') ? -1 : 1)));
+        return;
+    }
+    if (field.hasTerrain('Colosseum') && pokemon.hasItem('Synthetic Seed')) {
+        pokemon.boosts.atk = Math.max(-6, Math.min(6, pokemon.boosts.atk + (pokemon.hasAbility('Contrary') ? -2 : 2)));
+        return;
+    }
+    if (field.hasTerrain('Corrupted Cave') && pokemon.hasItem('Synthetic Seed')) {
+        pokemon.boosts.def = Math.max(-6, Math.min(6, pokemon.boosts.def + (pokemon.hasAbility('Contrary') ? -2 : 2)));
+        if (!pokemon.hasType('Poison', 'Steel'))
+            pokemon.status = 'tox';
+        return;
+    }
+    if (field.hasTerrain('Infernal') && pokemon.hasItem('Elemental Seed')) {
+        try {
+            for (var _j = __values(['atk', 'spa']), _k = _j.next(); !_k.done; _k = _j.next()) {
+                var stat = _k.value;
+                pokemon.boosts[stat] = Math.max(-6, Math.min(6, pokemon.boosts[stat] + (pokemon.hasAbility('Contrary') ? -1 : 1)));
+            }
+        }
+        catch (e_5_1) { e_5 = { error: e_5_1 }; }
+        finally {
+            try {
+                if (_k && !_k.done && (_c = _j["return"])) _c.call(_j);
+            }
+            finally { if (e_5) throw e_5.error; }
+        }
+        return;
+    }
+    if (field.hasTerrain('Sky') && pokemon.hasItem('Elemental Seed')) {
+        try {
+            for (var _l = __values(['def', 'spd']), _m = _l.next(); !_m.done; _m = _l.next()) {
+                var stat = _m.value;
+                pokemon.boosts[stat] = Math.max(-6, Math.min(6, pokemon.boosts[stat] + (pokemon.hasAbility('Contrary') ? -1 : 1)));
+            }
+        }
+        catch (e_6_1) { e_6 = { error: e_6_1 }; }
+        finally {
+            try {
+                if (_m && !_m.done && (_d = _l["return"])) _d.call(_l);
+            }
+            finally { if (e_6) throw e_6.error; }
+        }
+        return;
+    }
     if (!pokemon.item)
         return;
     if (field.terrain && pokemon.item.includes('Seed')) {
@@ -325,9 +421,7 @@ function checkSeedBoost(pokemon, field) {
                 pokemon.boosts.def = pokemon.hasAbility('Contrary')
                     ? Math.max(-6, pokemon.boosts.def - 1)
                     : Math.min(6, pokemon.boosts.def + 1);
-                pokemon.boosts.spd = pokemon.hasAbility('Contrary')
-                    ? Math.max(-6, pokemon.boosts.spd - 1)
-                    : Math.min(6, pokemon.boosts.spd + 1);
+                pokemon.ability = 'Clear Body';
             }
             else if (field.hasTerrain('Desert')) {
                 pokemon.boosts.def = pokemon.hasAbility('Contrary')
@@ -418,7 +512,7 @@ function checkSeedBoost(pokemon, field) {
                     ? Math.max(-6, pokemon.boosts.spe - 1)
                     : Math.min(6, pokemon.boosts.spe + 1);
             }
-            else if (field.hasTerrain('Icy')) {
+            else if (field.hasTerrain('Icy', 'Frozen Dimensional')) {
                 pokemon.boosts.spe = pokemon.hasAbility('Contrary')
                     ? Math.max(-6, pokemon.boosts.spe - 2)
                     : Math.min(6, pokemon.boosts.spe + 2);
@@ -440,7 +534,7 @@ function checkSeedBoost(pokemon, field) {
                     ? Math.max(-6, pokemon.boosts.spd - 1)
                     : Math.min(6, pokemon.boosts.spd + 1);
             }
-            else if (field.hasTerrain('New World', 'Inverse')) {
+            else if (field.hasTerrain('New World')) {
                 pokemon.boosts.atk = pokemon.hasAbility('Contrary')
                     ? Math.max(-6, pokemon.boosts.atk - 1)
                     : Math.min(6, pokemon.boosts.atk + 1);
@@ -536,7 +630,7 @@ function checkMultihitBoost(gen, attacker, defender, move, field, desc, usedWhit
 }
 exports.checkMultihitBoost = checkMultihitBoost;
 function chainMods(mods, lowerBound, upperBound) {
-    var e_3, _a;
+    var e_7, _a;
     var M = 4096;
     try {
         for (var mods_1 = __values(mods), mods_1_1 = mods_1.next(); !mods_1_1.done; mods_1_1 = mods_1.next()) {
@@ -546,12 +640,12 @@ function chainMods(mods, lowerBound, upperBound) {
             }
         }
     }
-    catch (e_3_1) { e_3 = { error: e_3_1 }; }
+    catch (e_7_1) { e_7 = { error: e_7_1 }; }
     finally {
         try {
             if (mods_1_1 && !mods_1_1.done && (_a = mods_1["return"])) _a.call(mods_1);
         }
-        finally { if (e_3) throw e_3.error; }
+        finally { if (e_7) throw e_7.error; }
     }
     return Math.max(Math.min(M, upperBound), lowerBound);
 }
@@ -561,7 +655,7 @@ function getBaseDamage(level, basePower, attack, defense) {
 }
 exports.getBaseDamage = getBaseDamage;
 function getMostProficientStat(pokemon, gen) {
-    var e_4, _a;
+    var e_8, _a;
     var bestStat = 'atk';
     try {
         for (var _b = __values(['def', 'spa', 'spd', 'spe']), _c = _b.next(); !_c.done; _c = _b.next()) {
@@ -572,12 +666,12 @@ function getMostProficientStat(pokemon, gen) {
             }
         }
     }
-    catch (e_4_1) { e_4 = { error: e_4_1 }; }
+    catch (e_8_1) { e_8 = { error: e_8_1 }; }
     finally {
         try {
             if (_c && !_c.done && (_a = _b["return"])) _a.call(_b);
         }
-        finally { if (e_4) throw e_4.error; }
+        finally { if (e_8) throw e_8.error; }
     }
     return bestStat;
 }
@@ -606,7 +700,7 @@ function getWeightFactor(pokemon) {
 }
 exports.getWeightFactor = getWeightFactor;
 function countBoosts(gen, boosts) {
-    var e_5, _a;
+    var e_9, _a;
     var sum = 0;
     var STATS = gen.num === 1
         ? ['atk', 'def', 'spa', 'spe']
@@ -619,12 +713,12 @@ function countBoosts(gen, boosts) {
                 sum += boost;
         }
     }
-    catch (e_5_1) { e_5 = { error: e_5_1 }; }
+    catch (e_9_1) { e_9 = { error: e_9_1 }; }
     finally {
         try {
             if (STATS_1_1 && !STATS_1_1.done && (_a = STATS_1["return"])) _a.call(STATS_1);
         }
-        finally { if (e_5) throw e_5.error; }
+        finally { if (e_9) throw e_9.error; }
     }
     return sum;
 }

@@ -48,7 +48,7 @@ var __values = (this && this.__values) || function(o) {
     };
     throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
 };
-var e_1, _a;
+var e_1, _a, e_2, _b;
 exports.__esModule = true;
 
 var util_1 = require("../util");
@@ -497,6 +497,24 @@ var TYPES_BY_ID = [];
 try {
     for (var TYPE_CHART_1 = __values(exports.TYPE_CHART), TYPE_CHART_1_1 = TYPE_CHART_1.next(); !TYPE_CHART_1_1.done; TYPE_CHART_1_1 = TYPE_CHART_1.next()) {
         var typeChart = TYPE_CHART_1_1.value;
+        if (typeChart === SM || typeChart === SS || typeChart === SV) {
+            typeChart.Shadow = {};
+            try {
+                for (var _c = (e_2 = void 0, __values(Object.keys(typeChart))), _d = _c.next(); !_d.done; _d = _c.next()) {
+                    var type = _d.value;
+                    typeChart.Shadow[type] = type === 'Fairy' || type === 'Shadow' ? 0.5 : 2;
+                    if (type !== 'Shadow')
+                        typeChart[type].Shadow = type === 'Fairy' ? 2 : 1;
+                }
+            }
+            catch (e_2_1) { e_2 = { error: e_2_1 }; }
+            finally {
+                try {
+                    if (_d && !_d.done && (_b = _c["return"])) _b.call(_c);
+                }
+                finally { if (e_2) throw e_2.error; }
+            }
+        }
         var map = {};
         for (var type in typeChart) {
             var t = new Type(type, __assign({}, typeChart[type]));

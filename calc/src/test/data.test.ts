@@ -16,6 +16,14 @@ describe('Generations', () => {
       const c = new Map<I.ID, I.Ability>();
       for (const ability of calc.Generations.get(gen).abilities) c.set(ability.id, ability);
 
+      // These field abilities extend the upstream data; all standard entries must still match.
+      const additions = gen >= 3 ? ['Fire Mane', 'Jungle Beat', 'Wildfire'] : [];
+      if (gen >= 9) additions.push('World of Nightmares', 'Dragonize', 'Gravity Control');
+      for (const name of additions) {
+        const id = name.toLowerCase().replace(/[^a-z0-9]/g, '') as I.ID;
+        expect(c.get(id)).toEqual({id, name, kind: 'Ability'});
+        c.delete(id);
+      }
       expect(Array.from(c.values()).map(s => s.name).sort()).toEqual(p.map(s => s.name).sort());
       for (const ability of p) {
         expect(c.get(ability.id)).toEqual(ability);
@@ -81,9 +89,25 @@ describe('Generations', () => {
       const c = new Map<I.ID, I.Type>();
       for (const type of calc.Generations.get(gen).types) c.set(type.id, type);
 
+      if (gen >= 6) {
+        const shadow = c.get('shadow' as I.ID)!;
+        expect(shadow.name).toBe('Shadow');
+        for (const type of c.values()) {
+          expect(shadow.effectiveness[type.name]).toBe(
+            type.name === 'Fairy' || type.name === 'Shadow' ? 0.5 : 2
+          );
+          if (type.name !== 'Shadow') {
+            expect(type.effectiveness.Shadow).toBe(type.name === 'Fairy' ? 2 : 1);
+          }
+        }
+        c.delete('shadow' as I.ID);
+      }
       expect(Array.from(c.values()).map(s => s.name).sort()).toEqual(p.map(s => s.name).sort());
       for (const type of p) {
-        expect(c.get(type.id)).toEqual(type);
+        const actual = c.get(type.id)!;
+        const effectiveness = {...actual.effectiveness};
+        if (gen >= 6) delete effectiveness.Shadow;
+        expect({...actual, effectiveness}).toEqual(type);
         c.delete(type.id);
       }
       expect(c.size).toBe(0);

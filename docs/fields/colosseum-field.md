@@ -1,0 +1,4 @@
+# Colosseum Field
+Source: https://rejuvenation.wiki.gg/wiki/Colosseum_Field (checked 2026-12-01, v14).
+Implements listed move multipliers, Skill Link, Steel Mimicry/Terrain Pulse, Nature Power → Beat Up, protection-breaking First Impression, forced critical hits, switch-in ability boosts and Synthetic Seed. Beat Up accepts up to six eligible party members' species base Attack values per side; exclude fainted/statused members. Blank means one user hit. Each hit is calculated separately before summing rolls.
+Existing stat controls represent already activated Competitive/Defiant/Emergency Exit, KO rewards and status-move boosts. Switching, Taunt and post-hit stat changes are not battle-simulated. Shelter uses the shared active-type selector. Survival and indirect damage use the existing calculation helpers.

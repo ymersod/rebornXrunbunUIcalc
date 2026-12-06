@@ -446,6 +446,13 @@ class Type implements I.Type {
 const TYPES_BY_ID: Array<{[id: string]: Type}> = [];
 
 for (const typeChart of TYPE_CHART) {
+  if (typeChart === SM || typeChart === SS || typeChart === SV) {
+    typeChart.Shadow = {};
+    for (const type of Object.keys(typeChart) as I.TypeName[]) {
+      typeChart.Shadow[type] = type === 'Fairy' || type === 'Shadow' ? 0.5 : 2;
+      if (type !== 'Shadow') typeChart[type]!.Shadow = type === 'Fairy' ? 2 : 1;
+    }
+  }
   const map: {[id: string]: Type} = {};
   for (const type in typeChart) {
     const t = new Type(type, {...typeChart[type as I.TypeName]!});

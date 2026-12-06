@@ -1,0 +1,3 @@
+# Crystal Cavern
+Reference: https://rejuvenation.wiki.gg/wiki/Crystal_Cavern (v14, checked 2026-12-01).
+Choose Crystal Fire/Water/Grass/Psychic for the current shared crystal counter, and advance it manually after each relevant damage calculation. Implements crystal effectiveness-only secondary typing, crystal Terrain Pulse and Mimicry, Power Gem Nature Power, named/type boosts, Prism Armor defense boosts and crystal Stealth Rock. Entry seed/Rock Polish boosts use existing stat controls. Shelter and conditional field transition boosts use shared controls. Status effects, counter advancement and weather-triggered field changes are manual.

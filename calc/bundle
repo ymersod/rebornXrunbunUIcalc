@@ -50,58 +50,40 @@ window.calc = Object.assign(window.calc || {}, {
 })();`
 bundler.bundle(bundled, 'data/production.min.js');
 
-// calc
+// Keep compiled modules isolated: compiler helpers and imports change as mechanics grow.
+// Following local imports also ensures the Rejuvenation engine is included.
+const path = require('path');
+const modules = new Map();
+function collect(id) {
+  if (modules.has(id)) return;
+  modules.set(id, '');
+  const source = bundler.read(id + '.js').replace(/require\(["']([^"']+)["']\)/g, (match, request) => {
+    if (!request.startsWith('.')) throw new Error('Unexpected external dependency: ' + request);
+    const dependency = path.posix.normalize(path.posix.join(path.posix.dirname(id), request));
+    collect(dependency);
+    return 'load(' + JSON.stringify(dependency) + ')';
+  });
+  modules.set(id, source);
+}
+const publicModules = {
+  Field: 'field', Side: 'field', Pokemon: 'pokemon', Move: 'move',
+  calculate: 'calc', Result: 'result', toID: 'util', STATS: 'stats', Stats: 'stats',
+};
+Object.values(publicModules).forEach(collect);
 bundled = `(() => {
-  'use strict';
-  const exports = {};
-  `;
-bundled += bundler.read('util.js', 3, 1);
-bundled += '\nvar util_1 = exports;\n';
-bundled += bundler.read('stats.js', 4, 1);
-bundled += '\nvar stats_1 = exports;\n';
-const pokemon = bundler.read('pokemon.js').split('\n');
-bundled += pokemon.slice(1, 23).join('\n'); // __assign + iterator polyfill
-bundled += pokemon.slice(27, -2).join('\n');
-const field = bundler.read('field.js').split('\n');
-bundled += field.slice(1, 17).join('\n'); // __read polyfill
-bundled += field.slice(19, -2).join('\n');
-bundled += bundler.read('move.js', 4, 1);
-bundled += bundler.read('items.js', 4, 1);
-const utils = bundler.read('mechanics/util.js').split('\n');
-bundled += utils.slice(28, 37).join('\n'); // spreadArray polyfill
-bundled += utils.slice(41, -2).join('\n');
-bundled += bundler.read('result.js', 29, 1);
-bundled += '\nvar result_1 = exports;\nvar util_2 = exports;\n';
-bundled += bundler.read('desc.js', 22, 1);
-bundled += '\nvar desc_1 = exports;\nvar items_1 = exports;\n';
-bundled += bundler.read('mechanics/gen789.js', 7, 1);
-bundled += bundler.read('mechanics/gen56.js', 7, 1);
-bundled += bundler.read('mechanics/gen4.js', 31, 1);
-// These don't require 'util', so 'mechanics/util' gets the util_1 name.
-bundled += bundler.read('mechanics/gen3.js', 31, 1).replace(/util_1/g, 'util_2');
-bundled += bundler.read('mechanics/gen12.js', 31, 1).replace(/util_1/g, 'util_2');
-bundled += `
-var field_1 = exports;
-var gen12_1 = exports;
-var gen3_1 = exports;
-var gen4_1 = exports;
-var gen56_1 = exports;
-var gen78_1 = exports;
-`;
-bundled += bundler.read('calc.js', 9, 1);
-
-bundled += `
-// EXPORTS
-window.calc = Object.assign(window.calc || {}, {
-  Field: exports.Field,
-  Side: exports.Side,
-  Pokemon: exports.Pokemon,
-  Move: exports.Move,
-  calculate: exports.calculate,
-  Result: exports.Result,
-  toID: exports.toID,
-  STATS: exports.STATS,
-  Stats: exports.Stats,
-});
-})();`
+  const modules = {${Array.from(modules, ([id, source]) =>
+    JSON.stringify(id) + ': function(module, exports, load) {\n' + source + '\n}'
+  ).join(',\n')}};
+  const cache = {};
+  function load(id) {
+    if (cache[id]) return cache[id].exports;
+    const module = cache[id] = {exports: {}};
+    modules[id](module, module.exports, load);
+    return module.exports;
+  }
+  window.calc = Object.assign(window.calc || {}, {
+    ${Object.entries(publicModules).map(([name, id]) =>
+      name + ': load(' + JSON.stringify(id) + ').' + name).join(',\n')}
+  });
+})();`;
 bundler.bundle(bundled);

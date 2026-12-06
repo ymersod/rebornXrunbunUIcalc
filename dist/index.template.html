@@ -545,7 +545,7 @@
                             <option value="Badly Poisoned">Badly Poisoned</option>
                             <option value="Burned">Burned</option>
                             <option value="Paralyzed">Paralyzed</option>
-                            <option value="Asleep">Asleep</option>
+                            <option value="Asleep">Asleep</option><option value="Petrified">Petrified</option>
                             <option value="Frozen">Frozen</option>
                         </select>
                         <select aria-label="Toxic counter" class="toxic-counter calc-trigger hide">
@@ -570,6 +570,7 @@
                 <div class="info-group gen-specific g9">
                     <div class="left" title="Has this Pok&eacute;mon been cured with Salt Cure?">
                         <div hidden id="selectRevealInstruction">Has this Pok&eacute;mon been cured with Salt Cure?</div>
+<label>Chess piece <select class="chess-piece calc-trigger"><option value="">None</option><option>Queen</option><option>Pawn</option><option>King</option><option>Rook</option><option>Bishop</option><option>Knight</option></select></label><label><input type="checkbox" class="confused calc-trigger"> Confused</label>
                         <input aria-describedby="selectRevealInstruction" class="visually-hidden saltcure calc-trigger" type="checkbox" id="cureL" />
                         <label class="btn btn-xxwide" for="cureL">Salt Cure</label>
                     </div>
@@ -619,6 +620,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
                 <div class="move2 i-f-move"">
                     <select class="move-selector save-trigger calc-trigger small-select"></select>
@@ -653,6 +655,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
                 <div class="move3 i-f-move"">
                     <select class="move-selector save-trigger calc-trigger small-select"></select>
@@ -687,6 +690,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
                 <div class="move4 i-f-move"">
                     <select class="move-selector save-trigger calc-trigger small-select"></select>
@@ -721,6 +725,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
             </fieldset>
         </div>
@@ -814,57 +819,135 @@
                 </div>
                 <div aria-labelledby="selectTerrainInstruction" class="gen-specific g6 g7 g8 g9" role="group" title="Select the current terrain.">
                     <span class="visually-hidden" id="selectTerrainInstruction">Select the current terrain.</span>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Ashen Beach" id="ashenbeach" /><label class="btn btn-xxxwide btn-left" for="ashenbeach">Ashen Beach</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Ashen Beach" id="ashenbeach" /><label class="btn btn-xxxwide btn-left" for="ashenbeach">Beach</label>
+						 		<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Frozen Dimensional" id="frozendimensional" />
+<label class="btn btn-xxxwide btn-left" for="frozendimensional">Frozen Dimensional Field</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Sky" id="sky" /><label class="btn btn-xxxwide btn-mid" for="sky">Sky Field</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Infernal" id="infernal" /><label class="btn btn-xxxwide btn-right" for="infernal">Infernal Field</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Dimensional" id="dimensional" />
+<label class="btn btn-xxxwide btn-left" for="dimensional">Dimensional Field</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Haunted" id="haunted" />
+<label class="btn btn-xxxwide btn-mid" for="haunted">Haunted Field</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Bewitched Woods" id="bewitchedwoods" />
+<label class="btn btn-xxxwide btn-right" for="bewitchedwoods">Bewitched Woods</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Deux Finalis" id="deuxfinalis" />
+<label class="btn btn-xxxwide btn-left" for="deuxfinalis">Deux Finalis</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Corrupted Cave" id="corruptedcave" />
+<label class="btn btn-xxxwide btn-mid" for="corruptedcave">Corrupted Cave</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Colosseum" id="colosseum" />
+<label class="btn btn-xxxwide btn-right" for="colosseum">Colosseum Field</label>
+
+
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Back Alley" id="backalley" />
+<label class="btn btn-xxxwide btn-mid" for="backalley">Back Alley</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="City" id="city" />
+<label class="btn btn-xxxwide btn-right" for="city">City</label>
+
+								<input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Deep Earth" id="deepearth" />
+<label class="btn btn-xxxwide" for="deepearth">Deep Earth</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Big Top" id="bigtop" /><label class="btn btn-xxxwide btn-mid" for="bigtop">Big Top</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Burning" id="burning" /><label class="btn btn-xxxwide btn-right" for="burning">Burning</label>
+						 
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Burning" id="burning" /><label class="btn btn-xxxwide btn-right" for="burning">Volcanic</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Cave" id="cave" /><label class="btn btn-xxxwide btn-left" for="cave">Cave</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Chess Board" id="chessboard" /><label class="btn btn-xxxwide btn-mid" for="chessboard">Chess Board</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Corrosive" id="corrosive" /><label class="btn btn-xxxwide btn-right" for="corrosive">Corrosive</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Corrosive Mist" id="corrosivemist" /><label class="btn btn-xxxwide btn-left" for="corrosivemist">Corrosive Mist</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Dark Crystal" id="darkcrystal" /><label class="btn btn-xxxwide btn-mid" for="darkcrystal">Dark Crystal</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Desert" id="desert" /><label class="btn btn-xxxwide btn-right" for="desert">Desert</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Dragon's Den" id="dragonden" /><label class="btn btn-xxxwide btn-left" for="dragonden">Dragon's Den</label>
+						 
                 <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Electric" id="electric" /><label class="btn btn-xxxwide btn-left" for="electric">Electric Terrain</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Factory" id="factory" /><label class="btn btn-xxxwide btn-right" for="factory">Factory</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Fairy Tale" id="fairytale" /><label class="btn btn-xxxwide btn-left" for="fairytale">Fairy Tale</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Forest" id="forest" /><label class="btn btn-xxxwide btn-mid" for="forest">Forest</label>
+						 
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Forest" id="forest" /><label class="btn btn-xxxwide btn-mid" for="forest" title="v14: Grass and special Bug boosted; cutting moves gain Grass effectiveness. Nature Power becomes Wood Hammer.">Forest</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Glitch" id="glitch" /><label class="btn btn-xxxwide btn-right" for="glitch">Glitch</label>
+						 
                 <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Grassy" id="grassy" /><label class="btn btn-xxxwide btn-mid" for="grassy">Grassy Terrain</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Holy" id="holy" /><label class="btn btn-xxxwide btn-mid" for="holy">Holy</label>
+						 
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Holy" id="holy" /><label class="btn btn-xxxwide btn-mid" for="holy">Blessed</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Icy" id="icy" /><label class="btn btn-xxxwide btn-right" for="icy">Icy</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Inverse" id="inverse" /><label class="btn btn-xxxwide btn-left" for="inverse">Inverse</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Mirror" id="mirror" /><label class="btn btn-xxxwide btn-mid" for="mirror">Mirror</label>
+						 
                 <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="misty" /><label class="btn btn-xxxwide btn-right" for="misty">Misty Terrain</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Mountain" id="mountain" /><label class="btn btn-xxxwide btn-left" for="mountain">Mountain</label>
+						 
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Mountain" id="mountain" /><label class="btn btn-xxxwide btn-left" for="mountain" title="Wind boosts stack during Strong Winds; enter seed Attack stages manually">Mountain</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Murkwater" id="murkwater" /><label class="btn btn-xxxwide btn-mid" for="murkwater">Murkwater</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="New World" id="newworld" /><label class="btn btn-xxxwide btn-right" for="newworld">New World</label>
+						 
                 <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Psychic" id="psychic" /><label class="btn btn-xxxwide btn-mid" for="psychic">Psychic Terrain</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Rainbow" id="rainbow" /><label class="btn btn-xxxwide btn-mid" for="rainbow">Rainbow</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Rocky" id="rocky" /><label class="btn btn-xxxwide btn-right" for="rocky">Rocky</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Snowy Mt" id="snowymt" /><label class="btn btn-xxxwide btn-left" for="snowymt">Snowy Mountain</label>
+						 
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Snowy Mt" id="snowymt" /><label class="btn btn-xxxwide btn-left" for="snowymt" title="Wind bonuses stack; Ice Scales negates Ice-type weaknesses">Snowy Mountain</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Starlight" id="starlight" /><label class="btn btn-xxxwide btn-mid" for="starlight">Starlight</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Superheated" id="superheated" /><label class="btn btn-xxxwide btn-right" for="superheated">Super-Heated</label>
+						 
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Superheated" id="superheated" /><label class="btn btn-xxxwide btn-right" for="superheated">Volcanic Top</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Swamp" id="swamp" /><label class="btn btn-xxxwide btn-left" for="swamp">Swamp</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Underwater" id="underwater" /><label class="btn btn-xxxwide btn-mid" for="underwater">Underwater</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Wasteland" id="wasteland" /><label class="btn btn-xxxwide btn-right" for="wasteland">Wasteland</label>
+						 
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Water" id="water" /><label class="btn btn-xxwide btn-left" for="water">Water Surface</label>
+						 
                         <label class="btn btn-xwide btn-mid">Flower Garden</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Flower Garden 1" id="flowergarden1"/><label class="btn btn-xsmall btn-mid" for="flowergarden1">1</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Flower Garden 2" id="flowergarden2" /><label class="btn btn-xsmall btn-mid" for="flowergarden2">2</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Flower Garden 3" id="flowergarden3" /><label class="btn btn-xsmall btn-mid" for="flowergarden3">3</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Flower Garden 4" id="flowergarden4" /><label class="btn btn-xsmall btn-mid" for="flowergarden4">4</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Flower Garden 5" id="flowergarden5" /><label class="btn btn-xsmall btn-right" for="flowergarden5">5</label>
+						 
+                        <label class="btn btn-wide btn-left">Concert Venue</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Concert Venue 0" id="concertvenue0" /><label class="btn btn-small btn-mid" for="concertvenue0" title="Concert Venue: No Hype">No</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Concert Venue 1" id="concertvenue1" /><label class="btn btn-small btn-mid" for="concertvenue1" title="Concert Venue: Low Hype">Low</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Concert Venue 2" id="concertvenue2" /><label class="btn btn-small btn-mid" for="concertvenue2" title="Concert Venue: Hyped Hype">Hyped</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Concert Venue 3" id="concertvenue3" /><label class="btn btn-small btn-right" for="concertvenue3" title="Concert Venue: Super Hype">Super</label>
+
                         <label class="btn btn-wide btn-left">Short-Circuit</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Short-Circuit 0.8" id="shortcicuit0.8"/><label class="btn btn-small btn-mid" for="shortcicuit0.8">0.8</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Short-Circuit 1.5" id="shortcicuit1.5"/><label class="btn btn-small btn-mid" for="shortcicuit1.5">1.5</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Short-Circuit 0.5" id="shortcicuit0.5"/><label class="btn btn-small btn-mid" for="shortcicuit0.5">0.5</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Short-Circuit 1.2" id="shortcicuit1.2"/><label class="btn btn-small btn-mid" for="shortcicuit1.2">1.2</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Short-Circuit 2" id="shortcicuit2"/><label class="btn btn-small btn-right" for="shortcicuit2">2</label>
+						 
                         <label class="btn btn-xwide btn-left">Crystal Cavern</label>					
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Crystal Fire" id="crystalfire"/><label class="btn btn-small btn-mid" for="crystalfire">fire</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Crystal Water" id="crystalwater" /><label class="btn btn-small btn-mid" for="crystalwater">water</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Crystal Grass" id="crystalgrass" /><label class="btn btn-small btn-mid" for="crystalgrass">grass</label>
                         <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Crystal Psychic" id="crystalpsychic" /><label class="btn btn-small btn-right" for="crystalpsychic">psychic</label>
+						 
                 </div>
 					 <div aria-labelledby="selectRuinInstruction" class="gen-specific g9 format-specific doubles" role="group" style="margin: 5px auto auto;" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
                     <span class="visually-hidden" id="selectRuinInstruction">Select the active Ruin abilities from other Poke&eacute;mon on the field.</span>
@@ -1552,7 +1635,7 @@
                             <option value="Badly Poisoned">Badly Poisoned</option>
                             <option value="Burned">Burned</option>
                             <option value="Paralyzed">Paralyzed</option>
-                            <option value="Asleep">Asleep</option>
+                            <option value="Asleep">Asleep</option><option value="Petrified">Petrified</option>
                             <option value="Frozen">Frozen</option>
                         </select>
                         <select aria-label="Toxic counter" class="toxic-counter calc-trigger hide">
@@ -1577,6 +1660,7 @@
                 <div class="info-group gen-specific g9">
                     <div class="left" title="Has this Pok&eacute;mon been cured with Salt Cure?">
                         <div hidden id="selectRevealInstruction">Has this Pok&eacute;mon been cured with Salt Cure?</div>
+<label>Chess piece <select class="chess-piece calc-trigger"><option value="">None</option><option>Queen</option><option>Pawn</option><option>King</option><option>Rook</option><option>Bishop</option><option>Knight</option></select></label><label><input type="checkbox" class="confused calc-trigger"> Confused</label>
                         <input aria-describedby="selectRevealInstruction" class="visually-hidden saltcure calc-trigger" type="checkbox" id="cureR" />
                         <label class="btn btn-xxwide" for="cureR">Salt Cure</label>
                     </div>
@@ -1624,6 +1708,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
                 <div class="move2 i-f-o-move">
                     <select class="move-selector calc-trigger small-select"></select>
@@ -1658,6 +1743,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
                 <div class="move3 i-f-o-move">
                     <select class="move-selector calc-trigger small-select"></select>
@@ -1692,6 +1778,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
                 <div class="move4 i-f-o-move">
                     <select class="move-selector calc-trigger small-select"></select>
@@ -1726,6 +1813,7 @@
                         <option value="4">4 times</option>
                         <option value="5">5 times</option>
                     </select>
+                    <div class="concert-repeat-control hide"><label>Previous uses (Super Hyped) <input type="number" class="concert-repeats calc-trigger" min="0" step="1" value="0" style="width: 4em" title="Successful consecutive uses of this move before the current attack. 0 means the first use; the bonus caps after 5 previous uses." /></label></div>
                 </div>
             </fieldset>
         </div>

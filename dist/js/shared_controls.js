@@ -66,6 +66,7 @@ var CALC_STATUS = {
 	'Badly Poisoned': 'tox',
 	'Burned': 'brn',
 	'Asleep': 'slp',
+	'Petrified': 'ptr',
 	'Frozen': 'frz'
 };
 
@@ -387,6 +388,7 @@ $(".status").bind("keyup change", function () {
 var lockerMove = "";
 // auto-update move details on select
 $(".move-selector").change(function () {
+	$(this).closest(".i-f-move").find(".concert-repeats").val(0);
 	var moveName = $(this).val();
 	var move = moves[moveName] || moves['(No Move)'];
 	var moveGroupObj = $(this).parent();
@@ -939,6 +941,8 @@ function createPokemon(pokeInfo) {
 			evs: evs,
 			isDynamaxed: isDynamaxed,
 			isSaltCure: pokeInfo.find(".saltcure").is(":checked"),
+            chessPiece: pokeInfo.find(".chess-piece").val() || undefined,
+            isConfused: pokeInfo.find(".confused").is(":checked"),
 			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val()),
 			teraType: teraType,
 			boosts: boosts,
@@ -971,7 +975,10 @@ function getMoveDetails(moveInfo, species, ability, item, useMax) {
 	var isCrit = moveInfo.find(".move-crit").prop("checked");
 	var hits = +moveInfo.find(".move-hits").val();
 	var timesUsed = +moveInfo.find(".stat-drops").val();
-	var timesUsedWithMetronome = moveInfo.find(".metronome").is(':visible') ? +moveInfo.find(".metronome").val() : 1;
+	var timesUsedWithMetronome = moveInfo.find(".metronome").is(':visible') ? +moveInfo.find(".metronome").val() : 0;
+	if ($("input:checkbox[name='terrain']:checked").val() === "Concert Venue 3") {
+		timesUsedWithMetronome = Math.max(0, Math.floor(Number(moveInfo.find(".concert-repeats").val()) || 0));
+	}
 	var overrides = {
 		basePower: +moveInfo.find(".move-bp").val(),
 		type: moveInfo.find(".move-type").val()
@@ -1008,6 +1015,9 @@ function createField() {
 	var cannonade = [$("#cannonadeL").prop("checked"), $("#cannonadeR").prop("checked")];
 	var volcalith = [$("#volcalithL").prop("checked"), $("#volcalithR").prop("checked")];
 	var terrain = ($("input:checkbox[name='terrain']:checked").val()) ? $("input:checkbox[name='terrain']:checked").val() : "";
+	var concertStage = /^Concert Venue ([0-3])$/.exec(terrain);
+	var concertHype = concertStage ? Number(concertStage[1]) : 1;
+	if (concertStage) terrain = "Concert Venue";
 	var isReflect = [$("#reflectL").prop("checked"), $("#reflectR").prop("checked")];
 	var isLightScreen = [$("#lightScreenL").prop("checked"), $("#lightScreenR").prop("checked")];
 	var isProtected = [$("#protectL").prop("checked"), $("#protectR").prop("checked")];
@@ -1025,7 +1035,7 @@ function createField() {
 
 	var createSide = function (i) {
 		return new calc.Side({
-			spikes: spikes[i], isSR: isSR[i], steelsurge: steelsurge[i],
+            spikes: spikes[i], isSR: isSR[i], steelsurge: steelsurge[i],
 			vinelash: vinelash[i], wildfire: wildfire[i], cannonade: cannonade[i], volcalith: volcalith[i],
 			isReflect: isReflect[i], isLightScreen: isLightScreen[i],
 			isProtected: isProtected[i], isSeeded: isSeeded[i], isForesight: isForesight[i],
@@ -1034,6 +1044,7 @@ function createField() {
 		});
 	};
 	return new calc.Field({
+		concertHype: concertHype,
 		gameType: gameType, weather: weather, terrain: terrain,
 		isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity,
 		isBeadsOfRuin: isBeadsOfRuin, isTabletsOfRuin: isTabletsOfRuin,
@@ -1330,6 +1341,10 @@ function isPokeInfoGrounded(pokeInfo) {
 			pokeInfo.find(".ability").val() !== "Levitate" &&
 		pokeInfo.find(".item").val() !== "Air Balloon"
 	);
+}
+
+function updateConcertRepeatControls() {
+	$(".concert-repeat-control").toggle($("input:checkbox[name='terrain']:checked").val() === "Concert Venue 3");
 }
 
 function getTerrainEffects() {
@@ -2161,4 +2176,9 @@ $("#mainResult").click(function () {
 			document.getElementById('tooltipText').style.visibility = 'hidden';
 		}, 2000);
 	});
+});
+
+$(function () {
+	$(".terrain-trigger").on("change keyup", updateConcertRepeatControls);
+	updateConcertRepeatControls();
 });

@@ -43,6 +43,8 @@ var Pokemon = (function () {
         this.abilityOn = !!options.abilityOn;
         this.isDynamaxed = !!options.isDynamaxed;
         this.isSaltCure = !!options.isSaltCure;
+        this.chessPiece = options.chessPiece;
+        this.isConfused = options.isConfused;
         this.alliesFainted = options.alliesFainted;
         this.teraType = options.teraType;
         this.item = options.item;
@@ -175,6 +177,8 @@ var Pokemon = (function () {
             abilityOn: this.abilityOn,
             isDynamaxed: this.isDynamaxed,
             isSaltCure: this.isSaltCure,
+            chessPiece: this.chessPiece,
+            isConfused: this.isConfused,
             alliesFainted: this.alliesFainted,
             item: this.item,
             gender: this.gender,

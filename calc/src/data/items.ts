@@ -4,6 +4,7 @@ import {toID} from '../util';
 const RBY: string[] = [];
 
 const GSC = [
+  'Amulet Coin',
   'Berry Juice',
   'Berry',
   'Berserk Gene',

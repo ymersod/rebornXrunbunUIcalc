@@ -11,12 +11,12 @@ export type ItemName = string & As<'ItemName'>;
 export type MoveName = string & As<'MoveName'>;
 export type SpeciesName = string & As<'SpeciesName'>;
 
-export type StatusName = 'slp' | 'psn' | 'brn' | 'frz' | 'par' | 'tox';
+export type StatusName = 'slp' | 'psn' | 'brn' | 'frz' | 'par' | 'tox' | 'ptr';
 
 export type GameType = 'Singles' | 'Doubles';
-export type Terrain = 'Flower Garden 1' | 'Flower Garden 2' | 'Flower Garden 3' | 'Flower Garden 4' | 'Flower Garden 5' | 'Crystal Fire' | 'Crystal Water' | 'Crystal Grass' | 'Crystal Psychic' | 'Short-Circuit 0.8' | 'Short-Circuit 1.5' | 'Short-Circuit 0.5' | 'Short-Circuit 1.2' | 'Short-Circuit 2' | 'Ashen Beach' | 'Big Top' | 'Burning' | 'Cave' | 'Chess Board' | 'Corrosive' | 'Corrosive Mist' | 'Dark Crystal' | 'Desert' | 'Dragon\'s Den' | 'Electric' | 'Factory' | 'Fairy Tale' | 'Forest' | 'Glitch' | 'Grassy' | 'Holy' | 'Icy' | 'Inverse' | 'Mirror' | 'Misty' | 'Mountain' | 'Murkwater' | 'New World' | 'Psychic' | 'Rainbow' | 'Rocky' | 'Snowy Mt' | 'Starlight' | 'Superheated' | 'Swamp' | 'Underwater' | 'Wasteland' | 'Water';
+export type Terrain = 'Flower Garden 1' | 'Flower Garden 2' | 'Flower Garden 3' | 'Flower Garden 4' | 'Flower Garden 5' | 'Crystal Fire' | 'Crystal Water' | 'Crystal Grass' | 'Crystal Psychic' | 'Short-Circuit 0.8' | 'Short-Circuit 1.5' | 'Short-Circuit 0.5' | 'Short-Circuit 1.2' | 'Short-Circuit 2' | 'Ashen Beach' | 'Big Top' | 'Burning' | 'Cave' | 'Chess Board' | 'Corrosive' | 'Corrosive Mist' | 'Dark Crystal' | 'Desert' | 'Dragon\'s Den' | 'Electric' | 'Factory' | 'Fairy Tale' | 'Forest' | 'Glitch' | 'Grassy' | 'Holy' | 'Icy' | 'Inverse' | 'Mirror' | 'Misty' | 'Mountain' | 'Murkwater' | 'New World' | 'Psychic' | 'Rainbow' | 'Rocky' | 'Snowy Mt' | 'Starlight' | 'Superheated' | 'Swamp' | 'Underwater' | 'Wasteland' | 'Water' | 'Dimensional' | 'Frozen Dimensional' | 'Sky' | 'Infernal' | 'Haunted' | 'Bewitched Woods' | 'Deux Finalis' | 'Corrupted Cave' | 'Colosseum' | 'Concert Venue' | 'Back Alley' | 'City' | 'Deep Earth';
 export type Weather =
-  | 'Sand' | 'Sun' | 'Rain' | 'Hail' | 'Snow' | 'Harsh Sunshine' | 'Heavy Rain' | 'Strong Winds';
+  | 'Sand' | 'Sun' | 'Rain' | 'Hail' | 'Snow' | 'Harsh Sunshine' | 'Heavy Rain' | 'Strong Winds' | 'Shadow Sky';
 
 export type NatureName =
   'Adamant' | 'Bashful' | 'Bold' | 'Brave' | 'Calm' |
@@ -27,7 +27,7 @@ export type NatureName =
 
 export type TypeName =
   'Normal' | 'Fighting' | 'Flying' | 'Poison' | 'Ground' | 'Rock' | 'Bug' | 'Ghost' | 'Steel' |
-  'Fire' | 'Water' | 'Grass' | 'Electric' | 'Psychic' | 'Ice' | 'Dragon' | 'Dark' | 'Fairy' | '???';
+  'Fire' | 'Water' | 'Grass' | 'Electric' | 'Psychic' | 'Ice' | 'Dragon' | 'Dark' | 'Fairy' | 'Shadow' | '???';
 
 export type MoveCategory = 'Physical' | 'Special' | 'Status';
 

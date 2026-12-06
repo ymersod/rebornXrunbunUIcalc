@@ -68,6 +68,7 @@ exports.__esModule = true;
 var util_1 = require("../util");
 var RBY = [];
 var GSC = [
+    'Amulet Coin',
     'Berry Juice',
     'Berry',
     'Berserk Gene',

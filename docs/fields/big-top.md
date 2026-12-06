@@ -1,0 +1,4 @@
+# Big Top Arena — v14
+Source: https://rejuvenation.wiki.gg/wiki/Big_Top_Arena_Field (indexed wiki verified 2026-12-01).
+High Striker uses all fifteen equally weighted rolls by default; the UI can select a specific roll before ability and Attack-stage adjustment. Its modifier applies to base power, includes the expanded v14 move list, and preserves distribution weights for KO calculations. Nature Power resolves Acrobatics, sound power and Punk Rock/Jungle Beat apply, and Hero-form Zero to Hero supplies Helping Hand. Synthetic Seed retains the existing Attack/Helping Hand effects. Mimicry becomes Fighting.
+Switch-in Costar ally copying and changes after dance moves remain manual stat inputs. Accuracy, status moves and payout are outside the damage calculator. Magnitude retains the engine's existing distribution handling.

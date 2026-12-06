@@ -1,12 +1,20 @@
 import { State } from './state';
-import { GameType, Weather, Terrain } from './data/interface';
+import { GameType, Weather, Terrain, TypeName } from './data/interface';
 export declare class Field implements State.Field {
+    isFieldTransition: boolean;
+    concertHype: number;
+    feverPitchVolume: number;
     gameType: GameType;
     weather?: Weather;
     terrain?: Terrain;
+    overlay?: 'Electric' | 'Grassy' | 'Misty' | 'Psychic' | 'Rainbow';
+    highStrikerRoll?: number;
+    rainbowType?: import('./data/interface').TypeName;
     isMagicRoom: boolean;
     isWonderRoom: boolean;
+    isTargetingAlly?: boolean;
     isGravity: boolean;
+    isCaveCollapse: boolean;
     isAuraBreak?: boolean;
     isFairyAura?: boolean;
     isDarkAura?: boolean;
@@ -23,6 +31,8 @@ export declare class Field implements State.Field {
     clone(): Field;
 }
 export declare class Side implements State.Side {
+    isConcertWakeUp?: boolean;
+    beatUpParty?: number[];
     spikes: number;
     steelsurge: boolean;
     vinelash: boolean;
@@ -39,6 +49,27 @@ export declare class Side implements State.Side {
     isHelpingHand: boolean;
     isFlowerGift: boolean;
     isFriendGuard: boolean;
+    isMirrorArmor?: boolean;
+    isSteelySpirit?: boolean;
+    isPastelVeil?: boolean;
+    isDiving?: boolean;
+    isVictoryStar?: boolean;
+    isAmuletCoin?: boolean;
+    nightmareTurns?: number;
+    fieldType?: TypeName;
+    shelterType?: TypeName;
+    isRockySubstitute?: boolean;
+    isFlowerVeil?: boolean;
+    isIngrain?: boolean;
+    isAquaRing?: boolean;
+    isTarShot?: boolean;
+    isHealBlocked?: boolean;
+    isNightmare?: boolean;
+    isEruptionProtected?: boolean;
+    isTrapped?: boolean;
+    toxicSpikes?: number;
+    isSemiInvulnerable?: boolean;
+    isEndure?: boolean;
     isAuroraVeil: boolean;
     isBattery: boolean;
     isPowerSpot: boolean;

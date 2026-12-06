@@ -1,0 +1,4 @@
+# Starlight Arena
+Reference: https://rejuvenation.wiki.gg/wiki/Starlight_Arena_Field (v14, checked 2026-12-01).
+Implements named/type damage bonuses (disabled by weather except Strong Winds), Dark and Solar moves' Fairy secondary effectiveness, Doom Desire Fire secondary effectiveness, Dark Mimicry/Terrain Pulse, Moonblast Nature Power, Marvel Scale, Shadow Shield's additional unconditional 0.75 reduction, and bearer/allied Victory Star and Mirror Armor. Allied abilities have explicit side controls; they survive cloning.
+Illuminate/Healing Wish/Lunar Dance entry boosts and Cosmic Power use existing stat stages. Seed/Wish and status healing, recharge, duration, accuracy, redirection and automatic field transitions are not simulated. Shelter and conditional transition boosts use the shared controls documented in shared-controls.md. The shared Shadow Shield correction also applies to New World.

@@ -12,6 +12,8 @@ export declare class Pokemon implements State.Pokemon {
     abilityOn?: boolean;
     isDynamaxed?: boolean;
     isSaltCure?: boolean;
+    chessPiece?: 'Queen' | 'Pawn' | 'King' | 'Rook' | 'Bishop' | 'Knight';
+    isConfused?: boolean;
     alliesFainted?: number;
     item?: I.ItemName;
     teraType?: I.TypeName;

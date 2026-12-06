@@ -113,7 +113,7 @@ var Move = (function () {
         return types.includes(this.type);
     };
     Move.prototype.clone = function () {
-        return new Move(this.gen, this.originalName, {
+        var copy = new Move(this.gen, this.originalName, {
             ability: this.ability,
             item: this.item,
             species: this.species,
@@ -125,6 +125,9 @@ var Move = (function () {
             timesUsedWithMetronome: this.timesUsedWithMetronome,
             overrides: this.overrides
         });
+        copy.fieldRecoil = this.fieldRecoil;
+        copy.fieldCategoryResolved = this.fieldCategoryResolved;
+        return copy;
     };
     return Move;
 }());

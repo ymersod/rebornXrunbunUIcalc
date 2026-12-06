@@ -22,6 +22,8 @@ export declare class Move implements State.Move {
     recoil?: [number, number];
     hasCrashDamage: boolean;
     mindBlownRecoil: boolean;
+    fieldRecoil?: [number, number];
+    fieldCategoryResolved?: boolean;
     struggleRecoil: boolean;
     isCrit: boolean;
     drain?: [number, number];

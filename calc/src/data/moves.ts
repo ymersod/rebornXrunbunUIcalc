@@ -4150,6 +4150,10 @@ for (const m of LGPE_MOVES) {
 }
 
 const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
+  'Fever Pitch': {bp: 70, type: 'Fire', category: 'Special', target: 'allAdjacent', isSound: true},
+  'Super U.M.D. Move': {bp: 90, type: 'Steel', category: 'Physical', secondaries: true},
+  'Magma Drift': {bp: 90, type: 'Fire', category: 'Special', target: 'allAdjacent'},
+  'Mud Barrage': {bp: 25, type: 'Ground', category: 'Special', multihit: [2, 5]},
   'Aerial Ace': {isSlicing: true},
   'Air Cutter': {isSlicing: true, isWind: true},
   'Air Slash': {isSlicing: true},

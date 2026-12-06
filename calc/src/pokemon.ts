@@ -21,6 +21,8 @@ export class Pokemon implements State.Pokemon {
   abilityOn?: boolean;
   isDynamaxed?: boolean;
   isSaltCure?: boolean;
+  chessPiece?: 'Queen' | 'Pawn' | 'King' | 'Rook' | 'Bishop' | 'Knight';
+  isConfused?: boolean;
   alliesFainted?: number;
   item?: I.ItemName;
   teraType?: I.TypeName;
@@ -62,6 +64,8 @@ export class Pokemon implements State.Pokemon {
 
     this.isDynamaxed = !!options.isDynamaxed;
     this.isSaltCure = !!options.isSaltCure;
+    this.chessPiece = options.chessPiece;
+    this.isConfused = options.isConfused;
     this.alliesFainted = options.alliesFainted;
     this.teraType = options.teraType;
     this.item = options.item;
@@ -154,6 +158,8 @@ export class Pokemon implements State.Pokemon {
       abilityOn: this.abilityOn,
       isDynamaxed: this.isDynamaxed,
       isSaltCure: this.isSaltCure,
+      chessPiece: this.chessPiece,
+      isConfused: this.isConfused,
       alliesFainted: this.alliesFainted,
       item: this.item,
       gender: this.gender,

@@ -1,0 +1,3 @@
+# Cave, v14
+Source: https://rejuvenation.wiki.gg/wiki/Cave (checked 2026-12-01).
+Rock/sound boosts, non-contact Flying reduction, grounded Ground attacks, boosted Rock Tomb and drilling moves, doubled rocks, Mimicry and Nature Power are supported. Punk Rock supplies a 1.5 multiplier. Set `isCaveCollapse` explicitly on the second quake; the one-time event helper models protection, armor reductions and survival abilities. `defenderSide.isEndure` models Endure. Wide Guard can be represented by protection for the event. Enter seed Defense stages manually. The calculator does not count prior earthquakes or execute field transitions.
